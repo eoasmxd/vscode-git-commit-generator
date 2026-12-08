@@ -1,16 +1,14 @@
-name: CI Checks
+name: Validate
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
   workflow_dispatch:
 
 jobs:
-  check:
+  validate:
+    name: Build & Validate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -22,8 +20,16 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      - name: Install & Check Types
+      - name: Install, Typecheck & Package
         run: |
           npm install
           npm run typecheck
-          npm run compile
+          npx @vscode/vsce package
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: vscode-git-commit-generator-debug
+          path: '*.vsix'
+          retention-days: 1
+
