@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md)
 
-A lightweight and focused VS Code extension that generates and polishes Git commit messages using Large Language Models (LLM). Highly customizable prompts to summarize changes your way, smart draft blending, and seamless compatibility with OpenAI-compatible APIs (OpenAI, DeepSeek, Ollama, and more).
+A lightweight and focused VS Code extension that generates and polishes Git commit messages using Large Language Models (LLM). Highly customizable prompts to summarize changes your way, smart draft blending, and seamless compatibility with OpenAI-compatible APIs (OpenAI, Google Gemini, DeepSeek, Ollama, and more).
 
 ---
 
@@ -65,7 +65,16 @@ Configure in VS Code Settings (`Ctrl+,` or `Cmd+,`) by searching for `gitCommitG
 
 ### Common Service Configurations
 
-#### 1. DeepSeek (Recommended, Cost-effective)
+#### 1. Google Gemini (Recommended, Free Tier Available)
+```json
+{
+  "gitCommitGen.apiUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "gitCommitGen.apiKey": "your-gemini-api-key",
+  "gitCommitGen.model": "gemini-3.8-flash"
+}
+```
+
+#### 2. DeepSeek (Cost-effective)
 ```json
 {
   "gitCommitGen.apiUrl": "https://api.deepseek.com/v1",
@@ -74,7 +83,16 @@ Configure in VS Code Settings (`Ctrl+,` or `Cmd+,`) by searching for `gitCommitG
 }
 ```
 
-#### 2. Alibaba DashScope / Qwen
+#### 3. Official OpenAI
+```json
+{
+  "gitCommitGen.apiUrl": "https://api.openai.com/v1",
+  "gitCommitGen.apiKey": "sk-your-openai-key",
+  "gitCommitGen.model": "gpt-4o-mini"
+}
+```
+
+#### 4. Alibaba DashScope / Qwen
 ```json
 {
   "gitCommitGen.apiUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
@@ -83,21 +101,12 @@ Configure in VS Code Settings (`Ctrl+,` or `Cmd+,`) by searching for `gitCommitG
 }
 ```
 
-#### 3. Local Ollama (Self-hosted)
+#### 5. Local Ollama (Self-hosted)
 ```json
 {
   "gitCommitGen.apiUrl": "http://localhost:11434/v1",
   "gitCommitGen.apiKey": "",
   "gitCommitGen.model": "qwen2.5-coder:7b"
-}
-```
-
-#### 4. Official OpenAI
-```json
-{
-  "gitCommitGen.apiUrl": "https://api.openai.com/v1",
-  "gitCommitGen.apiKey": "sk-your-openai-key",
-  "gitCommitGen.model": "gpt-4o-mini"
 }
 ```
 

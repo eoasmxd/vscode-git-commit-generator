@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md)
 
-一款专注于单一功能、轻量纯粹的 VS Code 智能 Git Commit 信息生成扩展。支持高度自定义提示词与提炼模板、按个人偏好精准总结代码变更、自动融合已有草稿，完美兼容 OpenAI、DeepSeek、Ollama 等所有标准 OpenAI 接口。
+一款专注于单一功能、轻量纯粹的 VS Code 智能 Git Commit 信息生成扩展。支持高度自定义提示词与提炼模板、按个人偏好精准总结代码变更、自动融合已有草稿，完美兼容 OpenAI、Google Gemini、DeepSeek、Ollama 等所有标准 OpenAI 接口。
 
 ---
 
@@ -12,7 +12,7 @@
 - **Git 界面无缝集成**：在 VS Code 源代码管理（Source Control）面板右上角提供生成与停止按钮，支持一键触发。
 - **高度定制提示词**：支持自由配置系统设定（System Prompt）与提炼模板，内置 `{diff}` 和 `{user_input}` 占位符，可自由定制为 Conventional Commits、Gitmoji、中文极简风等任意风格。
 - **智能融合现有输入**：若提交框中已有内容（例如写下的要点或“重点说明修复了登录超时”等提示），插件会将其作为最高优先级指令引导模型润色生成。
-- **极简稳定，拒绝过度复杂**：Commit 信息短小精炼，无需流式拼装开销。基于原生 `fetch` 发起标准请求，零第三方重型依赖，广泛兼容 OpenAI、DeepSeek、通义千问、Ollama、OneAPI 等端点。
+- **极简稳定，拒绝过度复杂**：Commit 信息短小精炼，无需流式拼装开销。基于原生 `fetch` 发起标准请求，零第三方重型依赖，广泛兼容 OpenAI、Google Gemini、DeepSeek、通义千问、Ollama、OneAPI 等端点。
 - **智能差异提取**：优先提取已暂存（Staged）改动；未暂存时自动汇总工作区变更并包含未跟踪文件，内置超长差异保护截断。
 
 ---
@@ -74,21 +74,21 @@
 }
 ```
 
-#### 2. 阿里云百炼 / 通义千问
+#### 2. Google Gemini（推荐，提供免费额度，OpenAI 兼容接口）
+```json
+{
+  "gitCommitGen.apiUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "gitCommitGen.apiKey": "your-gemini-api-key",
+  "gitCommitGen.model": "gemini-3.8-flash"
+}
+```
+
+#### 3. 阿里云百炼 / 通义千问
 ```json
 {
   "gitCommitGen.apiUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "gitCommitGen.apiKey": "sk-your-dashscope-key",
   "gitCommitGen.model": "qwen-turbo"
-}
-```
-
-#### 3. 本地 Ollama（私有化部署）
-```json
-{
-  "gitCommitGen.apiUrl": "http://localhost:11434/v1",
-  "gitCommitGen.apiKey": "",
-  "gitCommitGen.model": "qwen2.5-coder:7b"
 }
 ```
 
@@ -98,6 +98,15 @@
   "gitCommitGen.apiUrl": "https://api.openai.com/v1",
   "gitCommitGen.apiKey": "sk-your-openai-key",
   "gitCommitGen.model": "gpt-4o-mini"
+}
+```
+
+#### 5. 本地 Ollama（私有化部署）
+```json
+{
+  "gitCommitGen.apiUrl": "http://localhost:11434/v1",
+  "gitCommitGen.apiKey": "",
+  "gitCommitGen.model": "qwen2.5-coder:7b"
 }
 ```
 

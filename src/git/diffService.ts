@@ -7,6 +7,7 @@ const MAX_UNTRACKED_FILES = 10
 
 /**
  * 提取 Git 变更差异（优先暂存区，无暂存时汇总工作区与未跟踪文件）
+ * Extract Git diff (prioritizes staged changes; falls back to working tree and untracked files).
  */
 export async function getGitDiff(cwd: string): Promise<string> {
   const stagedDiff = await getStagedDiff(cwd)

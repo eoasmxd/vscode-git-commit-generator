@@ -1,9 +1,6 @@
 import * as vscode from "vscode"
 import type { GitApi, GitExtensionExports, GitRepository } from "../types"
 
-/**
- * Git 扩展与仓库管理器
- */
 export class GitManager {
   private static gitApi: GitApi | undefined
 
@@ -30,9 +27,6 @@ export class GitManager {
     return this.gitApi
   }
 
-  /**
-   * 解析当前生效的 Git 仓库
-   */
   public static async resolveRepository(sourceControl?: vscode.SourceControl): Promise<GitRepository> {
     const gitApi = await this.getGitApi()
 

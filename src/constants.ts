@@ -1,6 +1,3 @@
-/**
- * 扩展命令与上下文标识常量
- */
 export const COMMANDS = {
   GENERATE: "gitCommitGen.generate",
   ABORT: "gitCommitGen.abort",
@@ -20,9 +17,18 @@ export const CONFIG_KEYS = {
   PROMPT_TEMPLATE: "promptTemplate",
 } as const
 
-/**
- * 全局限制与默认配置常量
- */
 export const DEFAULT_CONFIG = {
   DIFF_MAX_LENGTH: 30000,
+} as const
+
+export const STATE_KEYS = {
+  GENERATE_SUCCESS_COUNT: "gitCommitGen.generateSuccessCount",
+} as const
+
+export const EXTENSION_LINKS = {
+  GITHUB_REPO: "https://github.com/eoasmxd/vscode-git-commit-generator",
+} as const
+
+export const USAGE_MILESTONES = {
+  STAR_PROMPT_COUNT: 20,
 } as const

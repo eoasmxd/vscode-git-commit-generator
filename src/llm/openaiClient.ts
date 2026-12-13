@@ -13,9 +13,6 @@ interface ChatCompletionResponse {
   message?: string
 }
 
-/**
- * 请求兼容 OpenAI 规范的文本补全
- */
 export async function requestChatCompletion(
   config: PluginConfig,
   messages: ChatMessage[],
@@ -91,9 +88,6 @@ export async function requestChatCompletion(
   return commitContent.trim()
 }
 
-/**
- * 格式化 HTTP 状态码错误
- */
 function formatHttpError(statusCode: number, detail: string): string {
   const detailSuffix = detail ? ` [${detail}]` : ""
   if (statusCode === 401) {
