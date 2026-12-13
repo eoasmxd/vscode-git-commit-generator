@@ -2,9 +2,6 @@ import * as vscode from "vscode"
 
 const CHANNEL_NAME = "Git Commit Generator"
 
-/**
- * 插件统一日志输出器
- */
 export class Logger {
   private static outputChannel: vscode.OutputChannel | undefined
 

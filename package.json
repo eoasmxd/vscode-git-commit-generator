@@ -3,7 +3,7 @@
   "displayName": "Git Commit Generator",
   "description": "%extension.description%",
   "icon": "icon.png",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "eoasmxd",
   "repository": {
     "type": "git",
@@ -90,7 +90,7 @@
         "gitCommitGen.apiUrl": {
           "type": "string",
           "default": "",
-          "description": "%config.apiUrl%",
+          "markdownDescription": "%config.apiUrl%",
           "order": 1
         },
         "gitCommitGen.apiKey": {

@@ -19,5 +19,7 @@
   "No valid commit message returned{0}. Possible issue: model name is incorrect or currently unavailable.": "未能获取到有效的 Commit 文本{0}，可能的问题：模型名称错误或当前模型不可用。",
   "VS Code built-in Git extension not found. Please ensure Git is enabled.": "未找到 VS Code 内置 Git 扩展，请确认 Git 功能已开启",
   "Unable to get VS Code Git extension API.": "无法获取 VS Code Git 扩展接口",
-  "No open Git repository detected in the current workspace.": "当前工作区未检测到打开的 Git 仓库"
+  "No open Git repository detected in the current workspace.": "当前工作区未检测到打开的 Git 仓库",
+  "Star on GitHub": "去点个 Star",
+  "Git Commit Generator has helped you generate {0} commits! If you find it useful, consider starring it on GitHub.": "Git Commit Generator 已帮你生成 {0} 次提交信息，如果觉得好用，欢迎到 GitHub 点个 Star 支持一下！"
 }

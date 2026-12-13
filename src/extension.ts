@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import { COMMANDS, CONFIG_KEYS, CONFIG_SECTION, CONTEXT_KEYS } from "./constants"
+import { COMMANDS, CONFIG_KEYS, CONFIG_SECTION, CONTEXT_KEYS, EXTENSION_LINKS, STATE_KEYS, USAGE_MILESTONES } from "./constants"
 import { getGitDiff } from "./git/diffService"
 import { GitManager } from "./git/gitManager"
 import { requestChatCompletion } from "./llm/openaiClient"
@@ -10,9 +10,6 @@ import { Logger } from "./utils/logger"
 
 let currentAbortController: AbortController | undefined
 
-/**
- * 插件激活入口
- */
 export function activate(context: vscode.ExtensionContext): void {
   Logger.initialize()
   Logger.info(vscode.l10n.t("Git Commit Generator extension activated"))
@@ -20,7 +17,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const generateCommand = vscode.commands.registerCommand(
     COMMANDS.GENERATE,
     async (sourceControl?: vscode.SourceControl) => {
-      await handleGenerateCommit(sourceControl)
+      await handleGenerateCommit(context.globalState, sourceControl)
     },
   )
 
@@ -36,18 +33,12 @@ export function activate(context: vscode.ExtensionContext): void {
   })
 }
 
-/**
- * 插件停用释放资源
- */
 export function deactivate(): void {
   handleAbortCommit()
   Logger.dispose()
 }
 
-/**
- * 执行 Commit 信息生成
- */
-async function handleGenerateCommit(sourceControl?: vscode.SourceControl): Promise<void> {
+async function handleGenerateCommit(globalState: vscode.Memento, sourceControl?: vscode.SourceControl): Promise<void> {
   if (currentAbortController) {
     return
   }
@@ -99,6 +90,8 @@ async function handleGenerateCommit(sourceControl?: vscode.SourceControl): Promi
         repository.inputBox.value = cleanCommitMessage(rawMessage)
       },
     )
+
+    void recordGenerateSuccess(globalState)
   } catch (error: unknown) {
     if (currentAbortController?.signal.aborted) {
       Logger.info(vscode.l10n.t("Commit generation was aborted by user."))
@@ -124,9 +117,6 @@ async function handleGenerateCommit(sourceControl?: vscode.SourceControl): Promi
   }
 }
 
-/**
- * 中止当前生成请求
- */
 function handleAbortCommit(): void {
   if (currentAbortController) {
     currentAbortController.abort()
@@ -135,16 +125,10 @@ function handleAbortCommit(): void {
   setGeneratingState(false)
 }
 
-/**
- * 更新生成中上下文状态
- */
 async function setGeneratingState(isGenerating: boolean): Promise<void> {
   await vscode.commands.executeCommand("setContext", CONTEXT_KEYS.IS_GENERATING, isGenerating)
 }
 
-/**
- * 读取插件配置项
- */
 function getPluginConfig(): PluginConfig {
   const workspaceConfig = vscode.workspace.getConfiguration(CONFIG_SECTION)
 
@@ -154,5 +138,33 @@ function getPluginConfig(): PluginConfig {
     model: workspaceConfig.get<string>(CONFIG_KEYS.MODEL)?.trim() || "",
     systemPrompt: workspaceConfig.get<string>(CONFIG_KEYS.SYSTEM_PROMPT) || "",
     promptTemplate: workspaceConfig.get<string>(CONFIG_KEYS.PROMPT_TEMPLATE) || "",
+  }
+}
+
+/**
+ * 累计成功生成次数，并在达到里程碑时提示前往 GitHub 点星
+ * Increment the successful generation count and prompt for a GitHub star upon reaching the milestone.
+ */
+async function recordGenerateSuccess(globalState: vscode.Memento): Promise<void> {
+  try {
+    const nextCount = globalState.get<number>(STATE_KEYS.GENERATE_SUCCESS_COUNT, 0) + 1
+    await globalState.update(STATE_KEYS.GENERATE_SUCCESS_COUNT, nextCount)
+    if (nextCount !== USAGE_MILESTONES.STAR_PROMPT_COUNT) {
+      return
+    }
+
+    const starAction = vscode.l10n.t("Star on GitHub")
+    const selection = await vscode.window.showInformationMessage(
+      vscode.l10n.t(
+        "Git Commit Generator has helped you generate {0} commits! If you find it useful, consider starring it on GitHub.",
+        nextCount,
+      ),
+      starAction,
+    )
+    if (selection === starAction) {
+      await vscode.env.openExternal(vscode.Uri.parse(EXTENSION_LINKS.GITHUB_REPO))
+    }
+  } catch {
+    return
   }
 }

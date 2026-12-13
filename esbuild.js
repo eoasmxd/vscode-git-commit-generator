@@ -4,7 +4,8 @@ const isProduction = process.argv.includes("--production")
 const isWatch = process.argv.includes("--watch")
 
 /**
- * Report build lifecycle status to VS Code problem matcher.
+ * 向 VS Code 问题匹配器报告构建生命周期状态
+ * Report build lifecycle status to the VS Code problem matcher.
  */
 const esbuildProblemMatcherPlugin = {
   name: "esbuild-problem-matcher",
