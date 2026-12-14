@@ -155,10 +155,7 @@ async function recordGenerateSuccess(globalState: vscode.Memento): Promise<void>
 
     const starAction = vscode.l10n.t("Star on GitHub")
     const selection = await vscode.window.showInformationMessage(
-      vscode.l10n.t(
-        "Git Commit Generator has helped you generate {0} commits! If you find it useful, consider starring it on GitHub.",
-        nextCount,
-      ),
+      vscode.l10n.t("Enjoying Git Commit Generator? Consider giving it a star on GitHub!"),
       starAction,
     )
     if (selection === starAction) {
